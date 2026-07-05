@@ -1,0 +1,25 @@
+{% extends 'maintenance/base.html' %}
+{% block content %}
+<h2 class="mb-4">Tablero de Órdenes de Trabajo</h2>
+<div class="row">
+    {% for orden in ordenes %}
+    <div class="col-md-6 mb-3">
+        <div class="card h-100 border-start border-4 {% if orden.prioridad == 'CRITICA' %}border-danger{% elif orden.prioridad == 'ALTA' %}border-warning{% else %}border-info{% endif %}">
+            <div class="card-body">
+                <h5 class="card-title">OT-{{ orden.id }}: {{ orden.equipo.nombre }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Ubicación: {{ orden.equipo.ubicacion }}</h6>
+                <p class="card-text"><strong>Falla:</strong> {{ orden.descripcion_falla }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="badge {% if orden.estado == 'CERRADA' %}bg-success{% elif orden.estado == 'PROGRESO' %}bg-primary{% else %}bg-secondary{% endif %}">
+                        {{ orden.get_estado_display }}
+                    </span>
+                    <a href="{% url 'gestionar_orden' orden.id %}" class="btn btn-outline-dark btn-sm">Gestionar OT</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No hay órdenes de trabajo registradas en este momento.</p>
+    {% endfor %}
+</div>
+{% endblock %}

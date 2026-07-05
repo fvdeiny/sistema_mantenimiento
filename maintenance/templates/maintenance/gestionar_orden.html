@@ -1,0 +1,39 @@
+{% extends 'maintenance/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h4>Gestionar Orden: OT-{{ orden.id }}</h4>
+            </div>
+            <div class="card-body">
+                <h5><strong>Equipo:</strong> {{ orden.equipo }}</h5>
+                <p><strong>Descripción del problema:</strong> {{ orden.descripcion_falla }}</p>
+                <hr>
+                
+                {% if error_validacion %}
+                <div class="alert alert-danger" role="alert">
+                    ⚠️ <strong>Error del Sistema:</strong> {{ error_validacion }}
+                </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Estado de la Orden</label>
+                        {{ form.estado }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Diagnóstico y Comentarios Técnicos</label>
+                        {{ form.comentarios_tecnicos }}
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'lista_ordenes' %}" class="btn btn-secondary">Volver al Tablero</a>
+                        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

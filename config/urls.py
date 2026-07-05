@@ -15,8 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+from rest_framework.authtoken import views as auth_views  # <-- Importamos la vista nativa
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('mantenimiento/', include('maintenance.urls')), # <-- Redirige el tráfico aquí
+    path('api-token-auth/', auth_views.obtain_auth_token),  # <-- Agregamos la ruta para obtener el token
 ]
