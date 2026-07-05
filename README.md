@@ -18,5 +18,5 @@ Sistema de gestión para el control de mantenimiento industrial (CMMS) diseñado
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/TU_USUARIO/sistema_mantenimiento.git](https://github.com/fvdeiny/sistema_mantenimiento.git)
+   git clone [https://github.com/fvdeiny/sistema_mantenimiento.git](https://github.com/fvdeiny/sistema_mantenimiento.git)
    cd sistema_mantenimiento
